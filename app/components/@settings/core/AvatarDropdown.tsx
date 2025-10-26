@@ -71,46 +71,117 @@ export const AvatarDropdown = ({ onSelectTab }: AvatarDropdownProps) => {
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="font-medium text-sm text-gray-900 dark:text-white truncate">
-                {profile?.username || 'Guest User'}
+              <div className="flex items-center gap-2">
+                <div className="font-medium text-sm text-gray-900 dark:text-white truncate">
+                  {profile?.username || 'Guest User'}
+                </div>
+                {profile?.ssoEnabled && (
+                  <span className="px-1.5 py-0.5 text-[10px] font-medium bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded">
+                    SSO
+                  </span>
+                )}
               </div>
-              {profile?.bio && <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{profile.bio}</div>}
+              {profile?.email && (
+                <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{profile.email}</div>
+              )}
+              {!profile?.email && profile?.bio && (
+                <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{profile.bio}</div>
+              )}
             </div>
           </div>
 
-          <DropdownMenu.Item
-            className={classNames(
-              'flex items-center gap-2 px-4 py-2.5',
-              'text-sm text-gray-700 dark:text-gray-200',
-              'hover:bg-purple-50 dark:hover:bg-purple-500/10',
-              'hover:text-purple-500 dark:hover:text-purple-400',
-              'cursor-pointer transition-all duration-200',
-              'outline-none',
-              'group',
-            )}
-            onClick={() => onSelectTab('profile')}
-          >
-            <div className="i-ph:user-circle w-4 h-4 text-gray-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
-            Edit Profile
-          </DropdownMenu.Item>
+          {profile?.ssoEnabled ? (
+            <>
+              <DropdownMenu.Item
+                className={classNames(
+                  'flex items-center gap-2 px-4 py-2.5',
+                  'text-sm text-gray-700 dark:text-gray-200',
+                  'hover:bg-purple-50 dark:hover:bg-purple-500/10',
+                  'hover:text-purple-500 dark:hover:text-purple-400',
+                  'cursor-pointer transition-all duration-200',
+                  'outline-none',
+                  'group',
+                )}
+                onClick={() => window.open(profile.keycloakAccountUrl || '#', '_blank')}
+              >
+                <div className="i-ph:user-circle w-4 h-4 text-gray-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
+                Manage Account
+              </DropdownMenu.Item>
 
-          <DropdownMenu.Item
-            className={classNames(
-              'flex items-center gap-2 px-4 py-2.5',
-              'text-sm text-gray-700 dark:text-gray-200',
-              'hover:bg-purple-50 dark:hover:bg-purple-500/10',
-              'hover:text-purple-500 dark:hover:text-purple-400',
-              'cursor-pointer transition-all duration-200',
-              'outline-none',
-              'group',
-            )}
-            onClick={() => onSelectTab('settings')}
-          >
-            <div className="i-ph:gear-six w-4 h-4 text-gray-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
-            Settings
-          </DropdownMenu.Item>
+              <DropdownMenu.Item
+                className={classNames(
+                  'flex items-center gap-2 px-4 py-2.5',
+                  'text-sm text-gray-700 dark:text-gray-200',
+                  'hover:bg-purple-50 dark:hover:bg-purple-500/10',
+                  'hover:text-purple-500 dark:hover:text-purple-400',
+                  'cursor-pointer transition-all duration-200',
+                  'outline-none',
+                  'group',
+                )}
+                onClick={() => onSelectTab('settings')}
+              >
+                <div className="i-ph:gear-six w-4 h-4 text-gray-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
+                Settings
+              </DropdownMenu.Item>
 
-          <div className="my-1 border-t border-gray-200/50 dark:border-gray-800/50" />
+              <div className="my-1 border-t border-gray-200/50 dark:border-gray-800/50" />
+
+              <DropdownMenu.Item
+                className={classNames(
+                  'flex items-center gap-2 px-4 py-2.5',
+                  'text-sm text-red-600 dark:text-red-400',
+                  'hover:bg-red-50 dark:hover:bg-red-500/10',
+                  'cursor-pointer transition-all duration-200',
+                  'outline-none',
+                  'group',
+                )}
+                onClick={() => {
+                  window.location.href = profile.logoutUrl || '/oauth2/sign_out';
+                }}
+              >
+                <div className="i-ph:sign-out w-4 h-4 text-red-400 group-hover:text-red-500 dark:group-hover:text-red-400 transition-colors" />
+                Sign Out
+              </DropdownMenu.Item>
+
+              <div className="my-1 border-t border-gray-200/50 dark:border-gray-800/50" />
+            </>
+          ) : (
+            <>
+              <DropdownMenu.Item
+                className={classNames(
+                  'flex items-center gap-2 px-4 py-2.5',
+                  'text-sm text-gray-700 dark:text-gray-200',
+                  'hover:bg-purple-50 dark:hover:bg-purple-500/10',
+                  'hover:text-purple-500 dark:hover:text-purple-400',
+                  'cursor-pointer transition-all duration-200',
+                  'outline-none',
+                  'group',
+                )}
+                onClick={() => onSelectTab('profile')}
+              >
+                <div className="i-ph:user-circle w-4 h-4 text-gray-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
+                Edit Profile
+              </DropdownMenu.Item>
+
+              <DropdownMenu.Item
+                className={classNames(
+                  'flex items-center gap-2 px-4 py-2.5',
+                  'text-sm text-gray-700 dark:text-gray-200',
+                  'hover:bg-purple-50 dark:hover:bg-purple-500/10',
+                  'hover:text-purple-500 dark:hover:text-purple-400',
+                  'cursor-pointer transition-all duration-200',
+                  'outline-none',
+                  'group',
+                )}
+                onClick={() => onSelectTab('settings')}
+              >
+                <div className="i-ph:gear-six w-4 h-4 text-gray-400 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
+                Settings
+              </DropdownMenu.Item>
+
+              <div className="my-1 border-t border-gray-200/50 dark:border-gray-800/50" />
+            </>
+          )}
 
           <DropdownMenu.Item
             className={classNames(

@@ -4,3 +4,8 @@ compatibility_flags = ["nodejs_compat"]
 compatibility_date = "2025-03-28"
 pages_build_output_dir = "./build/client"
 send_metrics = false
+
+[vars]
+SSO_ENABLED = "true"
+KEYCLOAK_ACCOUNT_URL = "https://unicorncommander.ai/settings"
+OAUTH2_LOGOUT_URL = "/oauth2/sign_out"

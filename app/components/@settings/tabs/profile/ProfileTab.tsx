@@ -62,6 +62,33 @@ export default function ProfileTab() {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="space-y-6">
+        {/* SSO Notice */}
+        {profile.ssoEnabled && (
+          <div className="bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/30 rounded-lg p-4">
+            <div className="flex items-start gap-3">
+              <div className="i-ph:shield-check-fill w-5 h-5 text-purple-600 dark:text-purple-400 mt-0.5" />
+              <div className="flex-1">
+                <h3 className="text-sm font-medium text-purple-900 dark:text-purple-100 mb-1">
+                  SSO-Managed Profile
+                </h3>
+                <p className="text-sm text-purple-700 dark:text-purple-300">
+                  Your profile is managed by Keycloak Single Sign-On. To update your username, email, or avatar,
+                  please{' '}
+                  <a
+                    href={profile.keycloakAccountUrl || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium underline hover:text-purple-600 dark:hover:text-purple-400"
+                  >
+                    manage your account
+                  </a>{' '}
+                  in Keycloak. You can still update your bio below.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Personal Information Section */}
         <div>
           {/* Avatar Upload */}
@@ -106,7 +133,7 @@ export default function ProfileTab() {
                   accept="image/*"
                   className="hidden"
                   onChange={handleAvatarUpload}
-                  disabled={isUploading}
+                  disabled={isUploading || profile.ssoEnabled}
                 />
                 {isUploading ? (
                   <div className="i-ph:spinner-gap w-6 h-6 text-white animate-spin" />
@@ -135,6 +162,7 @@ export default function ProfileTab() {
                 type="text"
                 value={profile.username}
                 onChange={(e) => handleProfileUpdate('username', e.target.value)}
+                disabled={profile.ssoEnabled}
                 className={classNames(
                   'w-full pl-11 pr-4 py-2.5 rounded-xl',
                   'bg-white dark:bg-gray-800/50',
@@ -143,6 +171,7 @@ export default function ProfileTab() {
                   'placeholder-gray-400 dark:placeholder-gray-500',
                   'focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50',
                   'transition-all duration-300 ease-out',
+                  profile.ssoEnabled ? 'opacity-60 cursor-not-allowed' : '',
                 )}
                 placeholder="Enter your username"
               />
